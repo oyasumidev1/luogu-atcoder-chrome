@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "洛谷 · AtCoder 分屏提交",
+  "version": "1.0.0",
+  "description": "在洛谷 AtCoder 题面保存草稿，并在同一个 Chrome 窗口打开官方提交页。",
+  "minimum_chrome_version": "106",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["https://atcoder.jp/contests/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.luogu.com.cn/problem/*", "https://luogu.com.cn/problem/*"],
+      "js": ["routing.js", "luogu.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://atcoder.jp/contests/*/submit*"],
+      "js": ["atcoder.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
